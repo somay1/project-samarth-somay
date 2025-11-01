@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Samarth - Intelligent Q&A</title>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+  <h2>Project Samarth: AI Q&A System on Agriculture & Climate</h2>
+  <form method="POST">
+    <label>State 1:</label>
+    <input type="text" name="state1" required>
+    <label>State 2:</label>
+    <input type="text" name="state2" required>
+    <button type="submit">Compare</button>
+  </form>
+
+  {% if result %}
+    <hr>
+    <h3>Rainfall Comparison</h3>
+    <p><b>{{result.state1}}</b>: {{result.avg1}} mm</p>
+    <p><b>{{result.state2}}</b>: {{result.avg2}} mm</p>
+
+    <h3>Top 3 Crops (by Production)</h3>
+    <p><b>{{result.state1}}:</b> {{result.top1}}</p>
+    <p><b>{{result.state2}}:</b> {{result.top2}}</p>
+
+    <p><i>Data Sources: data.gov.in (IMD Rainfall & Ministry of Agriculture)</i></p>
+  {% endif %}
+</body>
+</html>
